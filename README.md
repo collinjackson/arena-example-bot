@@ -8,8 +8,8 @@ when it can, else captures, else builds, else takes libaw's baseline pick.
 
 `build.sh` builds it reproducibly: the same commit gives the same module and sha256 on any machine.
 
-Pushing a tag (`git tag v1 && git push origin v1`) runs `.github/workflows/release.yml`, which
-builds the module, attaches it to a release, and puts its `bots.json` entry in the release notes.
+Pushing to `main` runs `.github/workflows/release.yml`: when the module has changed, it attaches it
+to a new release and puts its `bots.json` entry in the release notes.
 The arena's build workflow makes it, so GitHub signs which commit it came from:
 `gh attestation verify arena-example-bot.wasm --repo collinjackson/arena-example-bot`.
 
